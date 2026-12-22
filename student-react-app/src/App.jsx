@@ -35,7 +35,7 @@ function App() {
       setForm({ studentId: "", studentName: "", department: "CSE", email: "", marks: "" });
       setEditingId(null);
       loadStudents();
-    } catch (err) { setError("Save avvaledhu. Backend check chey."); }
+    } catch (err) { setError("not saved check your backend."); }
   };
 
   const handleEdit = (s) => {
@@ -44,7 +44,7 @@ function App() {
   };
 
   const handleDelete = async (id) => {
-    if (confirm("Delete cheyala?")) {
+    if (confirm("Do you want to delete ?")) {
       await axios.delete(`${API}/${id}`);
       loadStudents();
     }

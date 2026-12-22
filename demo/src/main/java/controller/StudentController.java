@@ -1,54 +1,65 @@
 package controller;
 
 import model.Student;
+import repository.StudentRepository;
 import org.springframework.web.bind.annotation.*;
-import java.util.*;
+import java.util.List;
 
-@CrossOrigin(origins = "http://localhost:5173")
 @RestController
-@RequestMapping("/students")
+@CrossOrigin(origins = "http://localhost:5173")
 public class StudentController {
 
-    private List<Student> students = new ArrayList<>(Arrays.asList(
-        new Student(1L, "Aarav", "CSE", "aarav@gmail.com", 85),
-        new Student(2L, "Priya", "ECE", "priya@gmail.com", 92)
-    ));
+    private final StudentRepository repository;
 
-    @GetMapping
+    public StudentController(StudentRepository repository) {
+        this.repository = repository;
+    }
+
+    // Day-01 - Anni students
+    @GetMapping("/students")
     public List<Student> getAll() {
-        return students;
+        return repository.findAll();
     }
 
-    @GetMapping("/{id}")
+    // Day-01 - Oka student by Id
+    @GetMapping("/students/{id}")
     public Student getById(@PathVariable Long id) {
-        return students.stream()
-            .filter(s -> s.getStudentId().equals(id))
-            .findFirst().orElse(null);
+        return repository.findById(id).orElse(null);
     }
 
-    @PostMapping
-    public Student add(@RequestBody Student s) {
-        students.add(s);
-        return s;
+    // Day-01 - Kotha student add
+    @PostMapping("/students")
+    public Student add(@RequestBody Student student) {
+        return repository.save(student);
     }
 
-    @PutMapping("/{id}")
-    public Student update(@PathVariable Long id, @RequestBody Student updated) {
-        for (Student s : students) {
-            if (s.getStudentId().equals(id)) {
-                s.setStudentName(updated.getStudentName());
-                s.setDepartment(updated.getDepartment());
-                s.setEmail(updated.getEmail());
-                s.setMarks(updated.getMarks());
-                return s;
-            }
-        }
-        return null;
+    // Day-01 - Update
+    @PutMapping("/students/{id}")
+    public Student update(@PathVariable Long id, @RequestBody Student s) {
+        s.setStudentId(id);
+        return repository.save(s);
     }
 
-    @DeleteMapping("/{id}")
-    public String delete(@PathVariable Long id) {
-        students.removeIf(s -> s.getStudentId().equals(id));
-        return "Deleted student with id: " + id;
+    // Day-01 - Delete
+    @DeleteMapping("/students/{id}")
+    public void delete(@PathVariable Long id) {
+        repository.deleteById(id);
+    }
+
+    // ---- Day-02 Exercise 2 - Kothavi ----
+
+    @GetMapping("/students/department/{department}")
+    public List<Student> getByDepartment(@PathVariable String department) {
+        return repository.findByDepartment(department);
+    }
+
+    @GetMapping("/students/search")
+    public List<Student> getByName(@RequestParam String name) {
+        return repository.findByStudentName(name);
+    }
+
+    @GetMapping("/students/marks/greater-than/{marks}")
+    public List<Student> getByMarks(@PathVariable int marks) {
+        return repository.findByMarksGreaterThan(marks);
     }
 }

@@ -3,7 +3,7 @@
 A full-stack web application where farmers can sell their crops directly to buyers without middlemen. Built with Spring Boot and React.
 
 ## Live Demo
-- Frontend: (mee Vercel link ikkada paste cheyandi)
+- Frontend: https://task1-teal-ten.vercel.app/
 - Backend API: https://capstone-agri-platform-2300030762.onrender.com/api/crops
 
 ## Features

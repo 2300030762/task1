@@ -50,13 +50,13 @@ function App() {
   useEffect(() => { localStorage.setItem("lang", lang) }, [lang])
 
   useEffect(() => {
-    fetch("http://localhost:8081/api/crops")
+    fetch("https://capstone-agri-platform-2300030762.onrender.com/api/crops")
       .then((res) => res.json()).then((data) => setCrops(data))
       .catch((err) => console.log("Backend not connected", err))
-    fetch("http://localhost:8081/api/orders")
+    fetch("https://capstone-agri-platform-2300030762.onrender.com/api/orders")
       .then((res) => res.json()).then((data) => setOrders(data))
       .catch((err) => console.log("Orders not loaded", err))
-    fetch(`http://localhost:8081/api/cart/${deviceId}`)
+    fetch(`https://capstone-agri-platform-2300030762.onrender.com/api/cart/${deviceId}`)
       .then((res) => res.json()).then((data) => setCart(data.map(mapCartItem)))
       .catch((err) => console.log("Cart not loaded", err))
   }, [])
@@ -69,7 +69,7 @@ function App() {
       imageUrl: newCrop.imageUrl, upiId: newCrop.upiId || ""
     }
     try {
-      const res = await fetch("http://localhost:8081/api/crops", {
+      const res = await fetch("https://capstone-agri-platform-2300030762.onrender.com/api/crops", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify(cleanCrop)
       })
@@ -81,7 +81,7 @@ function App() {
 
   const deleteCrop = async (id) => {
     if (window.confirm("Are you sure you want to delete this crop?")) {
-      try { await fetch(`http://localhost:8081/api/crops/${id}`, { method: "DELETE" }) }
+      try { await fetch(`https://capstone-agri-platform-2300030762.onrender.com/api/crops/${id}`, { method: "DELETE" }) }
       catch (err) { console.log(err) }
       setCrops((prev) => prev.filter((c) => c.id !== id))
       showToast(lang === "te" ? "🗑 పంట తొలగించాము" : "🗑 Crop deleted")
@@ -90,7 +90,7 @@ function App() {
 
   const addToCart = async (crop) => {
     try {
-      const res = await fetch("http://localhost:8081/api/cart", {
+      const res = await fetch("https://capstone-agri-platform-2300030762.onrender.com/api/cart", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           deviceId, cropId: crop.id, cropName: crop.cropName,
@@ -114,7 +114,7 @@ function App() {
 
   const saveOrderToBackend = async (order) => {
     try {
-      await fetch("http://localhost:8081/api/orders", {
+      await fetch("https://capstone-agri-platform-2300030762.onrender.com/api/orders", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           cropName: order.cropName, farmerName: order.farmerName, village: order.village,
@@ -135,7 +135,7 @@ function App() {
     const crop = ratingQueue[0]
     if (!crop || stars === 0) return
     try {
-      await fetch("http://localhost:8081/api/feedback", {
+      await fetch("https://capstone-agri-platform-2300030762.onrender.com/api/feedback", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           cropId: crop.id, cropName: crop.cropName, farmerName: crop.farmerName,
@@ -183,7 +183,7 @@ function App() {
       const msg = `NEW CART ORDER - FarmBazaar\n\n${itemsText}\n\nTotal: Rs ${total}\n\nBuyer Name: ${userInfo.name}\nBuyer Phone: ${userInfo.phone}\n\nPlease call buyer to confirm order.`
       startPayment(cart, msg)
       setCart([])
-      fetch(`http://localhost:8081/api/cart/device/${deviceId}`, { method: "DELETE" }).catch(() => {})
+      fetch(`https://capstone-agri-platform-2300030762.onrender.com/api/cart/device/${deviceId}`, { method: "DELETE" }).catch(() => {})
       return
     }
     const newOrder = { ...pendingCrop, buyerPhone: userInfo.phone, buyerName: userInfo.name, status: "Pending" }

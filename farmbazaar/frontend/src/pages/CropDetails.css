@@ -1,0 +1,8 @@
+.details { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+.back-link { background: none; border: none; color: #2e7d32; font-weight: 700; cursor: pointer; margin-bottom: 15px; font-size: 15px; }
+.details-card { background: white; border-radius: 16px; overflow: hidden; display: flex; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.details-card img { width: 50%; object-fit: cover; min-height: 320px; }
+.details-info { padding: 28px; flex: 1; }
+.detail-price { color: #ff6f00; }
+.detail-note { color: #666; font-size: 14px; background: #f9f9f9; padding: 12px; border-radius: 8px; }
+.order-btn { background: #2e7d32; color: white; border: none; padding: 14px 28px; border-radius: 10px; font-weight: 800; font-size: 16px; cursor: pointer; width: 100%; margin-top: 10px; }

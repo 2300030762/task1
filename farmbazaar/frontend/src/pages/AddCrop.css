@@ -1,0 +1,63 @@
+.add-page {
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+  background: #f0f7ee;
+}
+.add-card {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  padding: 28px 24px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+.add-card h2 { text-align: center; color: #2d6a2e; margin-bottom: 6px; }
+.add-sub { text-align: center; color: #666; font-size: 14px; margin-bottom: 20px; }
+
+/* VERTICAL FORM - One field per line */
+.add-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  width: 100%;
+}
+.field-group label {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: #333;
+}
+.field-group input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+.field-group input:focus { border-color: #2d6a2e; outline: none; }
+
+.add-btn {
+  width: 100%;
+  padding: 14px;
+  background: #2d6a2e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.wa-btn {
+  display: block; text-align: center; margin-top: 14px;
+  background: #25D366; color: white; padding: 13px;
+  border-radius: 8px; text-decoration: none; font-weight: 700;
+}
+.add-note { text-align: center; margin-top: 14px; font-size: 14px; }

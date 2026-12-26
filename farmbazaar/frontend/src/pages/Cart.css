@@ -1,0 +1,42 @@
+.cart-page { max-width: 900px; margin: 30px auto; padding: 20px; }
+.cart-item { display: flex; align-items: center; gap: 15px; background: white; padding: 15px; margin-bottom: 15px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.cart-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
+.cart-info { flex: 1; }
+.cart-qty { display: flex; align-items: center; gap: 10px; }
+.cart-qty button { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #43a047; background: white; color: #2e7d32; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.2s; }
+.cart-qty button:hover { background: #43a047; color: white; }
+.cart-price { font-weight: bold; color: #2e7d32; }
+.remove-btn { background: white; color: #c62828; border: 2px solid #e53935; padding: 7px 14px; border-radius: 20px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+.remove-btn:hover { background: #e53935; color: white; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+.cart-total { text-align: right; }
+.checkout-btn { width: 100%; background: #43a047; color: white; padding: 14px; border: 2px solid #43a047; border-radius: 20px; font-size: 17px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+.checkout-btn:hover { background: #2e7d32; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+
+.empty {
+  text-align: center;
+  padding: 80px 20px;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.empty h2 { font-size: 36px; color: #2e7d32; margin-bottom: 10px; }
+.empty p { font-size: 18px; color: #666; margin-bottom: 25px; }
+.empty button {
+  padding: 10px 28px;
+  border-radius: 20px;
+  border: 2px solid #43a047;
+  background: white;
+  color: #2e7d32;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.empty button:hover {
+  background: #43a047;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
